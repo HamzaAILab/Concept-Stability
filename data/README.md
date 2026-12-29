@@ -1,0 +1,8 @@
+# Data sources and input format
+
+- **Digits** follows Figure 1 of [Ibrahim & Missaoui (2020)](https://doi.org/10.1016/j.dam.2019.03.002), in segment order a–g.
+- **WomenDavis** uses [NetworkX 3.4.2, davis_southern_women_graph](https://networkx.org/documentation/stable/reference/generated/networkx.generators.social.davis_southern_women_graph.html), after Davis, Gardner & Gardner, Deep South (1941). Women are rows and events E1–E14 are columns. The resulting lattice differs from Table 2.
+- **Mushroom audit only** uses the unmodified agaricus-lepiota.data file from [UCI Mushroom (1987)](https://doi.org/10.24432/C5959T), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The file is renamed mushroom.data. Run python audit_uci.py to recreate uci_audit.json. The conversion drops the class and orders observed values lexicographically within each feature. The unknown marker is a separate category. This matrix is excluded from the simulation runs.
+- **Synthetic contexts** use eight seeded row patterns. Each selects the reported maximum intent size from twice that many active columns, with remaining columns inactive. Rows are sampled with replacement. These small lattices exercise the full matrix dimensions and arbitrary-width masks. They cannot establish estimator performance on historical data.
+
+To replace a built-in input, set its value under datasets to a path relative to the project root. A .csv file needs a header with attribute labels after the first cell, then one unique object label and a row of 0/1 values per object. A .cxt file uses Burmeister B format and X or dot incidences. A .data file expects the UCI Mushroom layout. Preserve label order. For an edge list call src.dataset.pivot with explicit rosters and object–attribute pairs.

@@ -1,0 +1,49 @@
+seed: 42
+replicates: 1
+datasets:
+  Mushroom: synthetic
+  Phytotherapy: synthetic
+  PediaLanguages: synthetic
+  WomenDavis: networkx
+population: nonempty
+orders:
+- lexicographic
+- binary_control
+methods:
+- SoS
+- MCS
+- LHS
+- LSS
+distributions:
+- uniform
+- geometric
+- log-Weibull
+experiments:
+- I
+- II
+- III
+budgets:
+- 1
+- 10
+- 50
+- 100
+target: 0.01
+cap: 100
+strata:
+- 2
+- 3
+- 4
+- 5
+- 6
+- 7
+- 8
+- 9
+- 10
+N_III: 150
+shift: independent
+allocation: balanced
+params:
+  p: 0.5
+  location: 0.5
+  scale: 0.5
+  strict: false
